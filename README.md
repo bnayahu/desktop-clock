@@ -157,6 +157,12 @@ Issues and pull requests are welcome. Please test changes on Windows 10 or 11, a
 
 ## Changelog
 
+### v1.3.1
+
+- Fixed the window position not being remembered when the clock was dragged slightly above the top of the screen
+- Saved positions on secondary monitors are now restored instead of re-centering the clock
+- The version now includes a patch number (`1.3.1`) in the About dialog and file properties
+
 ### v1.3.0
 
 - **World clock**: optionally show up to two extra timezones, each with a custom label, on a smaller row beneath the main time, e.g. `10:30 CT    17:30 London`. Times follow the 12/24-hour setting (without seconds), handle daylight saving, and show `+1`/`−1` when the date differs from yours

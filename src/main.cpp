@@ -391,8 +391,8 @@ INT_PTR CALLBACK AboutDialogProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM l
             // Built from the version macros so this can never disagree with
             // the version reported in the executable's file properties.
             wchar_t versionText[64];
-            wsprintf(versionText, L"%s v%d.%d",
-                    APP_NAME, APP_VERSION_MAJOR, APP_VERSION_MINOR);
+            wsprintf(versionText, L"%s v%d.%d.%d",
+                    APP_NAME, APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH);
             SetDlgItemText(hwndDlg, IDC_STATIC_ABOUT_VERSION, versionText);
             return TRUE;
         }
