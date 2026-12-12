@@ -97,7 +97,7 @@ sudo apt install mingw-w64
 
 `build.sh` compiles the resources with `windres`, links with `x86_64-w64-mingw32-g++`, and writes `DesktopClock.exe` to the project root. Copy it to a Windows machine to run it.
 
-The Windows-free formatting logic has unit tests that run natively with `g++`:
+The Windows-free formatting and window-position logic has unit tests that run natively with `g++`:
 
 ```bash
 ./tests/run_tests.sh
@@ -116,6 +116,7 @@ desktop-clock/
 │   ├── renderer.h/cpp        # GDI+ text rendering
 │   ├── world_clock.h/cpp     # Timezone lookup for the world clock
 │   ├── world_format.h/cpp    # World clock text formatting (no Win32)
+│   ├── window_pos.h/cpp      # Saved-position validation (no Win32)
 │   └── tray_icon.h/cpp       # System tray integration
 ├── resources/
 │   ├── clock.rc              # Dialogs, menus, resource definitions
@@ -147,7 +148,6 @@ A single-threaded, pure Win32 application. The clock is a `WS_EX_LAYERED` window
 ## Known Limitations
 
 - One clock instance at a time
-- Position is remembered for the primary monitor only
 - Fonts limited to the seven listed above
 - No date display, alarms, or keyboard shortcuts
 

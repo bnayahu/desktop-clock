@@ -24,3 +24,4 @@ Desktop.ini
 *~
 # Host test binaries
 tests/test_world_format
+tests/test_window_pos

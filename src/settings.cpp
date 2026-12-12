@@ -1,4 +1,5 @@
 #include "settings.h"
+#include "window_pos.h"
 #include "../resources/app_strings.h"
 #include <stdio.h>
 
@@ -162,21 +163,17 @@ void SettingsManager::LoadSettings() {
         RegCloseKey(hKey);
     }
     
-    // Validate window position is on screen
-    int screenWidth = GetSystemMetrics(SM_CXSCREEN);
-    int screenHeight = GetSystemMetrics(SM_CYSCREEN);
-    
-    if (m_settings.windowX != CW_USEDEFAULT) {
-        if (m_settings.windowX < -m_settings.windowWidth + 50 || 
-            m_settings.windowX > screenWidth - 50) {
-            m_settings.windowX = CW_USEDEFAULT;
-            m_settings.windowY = CW_USEDEFAULT;
-        }
-    }
-    
-    if (m_settings.windowY != CW_USEDEFAULT) {
-        if (m_settings.windowY < 0 || 
-            m_settings.windowY > screenHeight - 50) {
+    // Keep the saved position only if enough of the window would be visible
+    // on the virtual screen (all monitors); otherwise fall back to centering.
+    if (m_settings.windowX != CW_USEDEFAULT && m_settings.windowY != CW_USEDEFAULT) {
+        ScreenBounds screen = {
+            GetSystemMetrics(SM_XVIRTUALSCREEN),
+            GetSystemMetrics(SM_YVIRTUALSCREEN),
+            GetSystemMetrics(SM_CXVIRTUALSCREEN),
+            GetSystemMetrics(SM_CYVIRTUALSCREEN)
+        };
+        if (!IsPositionRestorable(m_settings.windowX, m_settings.windowY,
+                                  m_settings.windowWidth, m_settings.windowHeight, screen)) {
             m_settings.windowX = CW_USEDEFAULT;
             m_settings.windowY = CW_USEDEFAULT;
         }
